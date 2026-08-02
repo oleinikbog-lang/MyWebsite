@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0B0E14">
+    <meta name="description" content="NEOANIME — Современный онлайн-кинотеатр для просмотра аниме в высоком качестве с быстрой загрузкой и удобным плеером.">
+    <meta name="keywords" content="аниме, смотреть аниме онлайн, аниме плеер, новинки аниме, озвучка, субтитры">
+    <meta name="author" content="NEOANIME Team">
+    <meta property="og:title" content="NEOANIME — Онлайн Кинотеатр">
+    <meta property="og:description" content="Смотрите любимые аниме онлайн в отличном качестве бесплатно.">
+    <meta property="og:type" content="website">
+    
+    <title>NEOANIME — Онлайн Кинотеатр</title>
+    
+    <!-- Внешние шрифты и иконки -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Скрипт плеер-агрегатора Kinobox -->
+    <script src="https://kinobox.in/kinobox.min.js"></script>
+
+    <!-- Подключение стилей -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- УВЕДОМЛЕНИЯ (TOAST NOTIFICATIONS) -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- МОБИЛЬНАЯ ВЕРХНЯЯ ПАНЕЛЬ -->
+    <div class="mobile-top-bar">
+        <div class="logo" id="mobileLogoBtn" style="cursor: pointer;">
+            <span class="logo-icon">◆</span>
+            <span class="logo-text">NEOANIME</span>
+        </div>
+        <div class="header-actions">
+            <button class="btn-icon" id="mobileSearchBtn" title="Поиск" aria-label="Открыть поиск">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </button>
+            <div class="user-avatar-btn" id="mobileUserBtn">
+                <div class="user-avatar">U</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОСНОВНАЯ ШАПКА САЙТА (DESKTOP) -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-wrapper">
+                <div class="logo" id="logoBtn" style="cursor: pointer;">
+                    <span class="logo-icon">◆</span>
+                    <span class="logo-text">NEOANIME <span class="badge-ver">PRO 2.0</span></span>
+                </div>
+            </div>
+
+            <!-- ГЛАВНАЯ НАВИГАЦИЯ -->
+            <nav class="main-nav">
+                <a href="#home" class="nav-link active" data-view="home" id="navHome">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <span>Главная</span>
+                </a>
+                <a href="#catalog" class="nav-link" data-view="catalog" id="navCatalog">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+                    <span>Каталог</span>
+                </a>
+                <a href="#bookmarks" class="nav-link" data-view="bookmarks" id="navBookmarks">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                    <span>Закладки</span>
+                    <span class="badge-count" id="bookmarksCountBadge" style="display:none;">0</span>
+                </a>
+                <a href="#history" class="nav-link" data-view="history" id="navHistory">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>История</span>
+                </a>
+            </nav>
+
+            <!-- ДЕЙСТВИЯ В ШАПКЕ -->
+            <div class="header-actions">
+                <button class="btn-icon" id="navSearchBtn" title="Быстрый поиск (Ctrl+K)" aria-label="Поиск">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </button>
+                <div class="user-menu-wrapper">
+                    <div class="user-avatar" id="userMenuBtn" title="Профиль">U</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕЙНЕР СТРАНИЦЫ -->
+    <main class="main-container">
+
+        <!-- ВЬЮ 1: ГЛАВНАЯ СТРАНИЦА -->
+        <section class="tab-view active" id="viewHome">
+            <div class="hero-banner" id="heroBanner">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <div class="hero-badges">
+                        <span class="badge badge-accent">ТОП МЕСЯЦА</span>
+                        <span class="badge badge-rating" id="heroRating">★ 9.0</span>
+                        <span class="badge badge-quality">1080p FHD</span>
+                    </div>
+                    <h1 class="hero-title" id="heroTitle">Загрузка релиза...</h1>
+                    <p class="hero-desc" id="heroDesc">Подгружаем актуальную информацию о топовых аниме этого сезона. Пожалуйста, подождите...</p>
+                    <div class="hero-actions">
+                        <button class="btn-primary" id="heroPlayBtn">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <span>Смотреть онлайн</span>
+                        </button>
+                        <button class="btn-secondary" id="heroBookmarkBtn">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                            <span>В закладки</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СЕКЦИЯ: ПОПУЛЯРНОЕ -->
+            <div class="section-block">
+                <div class="section-header">
+                    <div class="section-title-group">
+                        <span class="section-icon">🔥</span>
+                        <h2 class="section-title">Популярное сейчас</h2>
+                    </div>
+                    <a href="#catalog" class="section-link" id="linkToPopular" onclick="app.switchView('catalog')">Смотреть все →</a>
+                </div>
+                <div class="anime-grid" id="popularGrid"></div>
+            </div>
+
+            <!-- СЕКЦИЯ: НОВЫЕ РЕЛИЗЫ -->
+            <div class="section-block" style="margin-top: 48px;">
+                <div class="section-header">
+                    <div class="section-title-group">
+                        <span class="section-icon">✨</span>
+                        <h2 class="section-title">Новые серии и эпизоды</h2>
+                    </div>
+                    <a href="#catalog" class="section-link" id="linkToNew" onclick="app.switchView('catalog')">Перейти в каталог →</a>
+                </div>
+                <div class="anime-grid" id="newReleasesGrid"></div>
+            </div>
+        </section>
+
+        <!-- ВЬЮ 2: КАТАЛОГ И ФИЛЬТРЫ -->
+        <section class="tab-view" id="viewCatalog">
+            <div class="catalog-header">
+                <div class="catalog-title-box">
+                    <h2>Каталог аниме</h2>
+                    <p class="section-subtitle">Найдите нужный релиз, используя фильтры по жанрам и поиску</p>
+                </div>
+                <div class="filter-controls">
+                    <div class="search-input-wrapper">
+                        <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <input type="text" class="search-input" id="catalogSearchInput" placeholder="Поиск по названию...">
+                    </div>
+                    <select class="select-filter" id="genreSelect">
+                        <option value="all">Все жанры</option>
+                        <option value="Экшен">Экшен</option>
+                        <option value="Ужасы">Ужасы</option>
+                        <option value="Фэнтези">Фэнтези</option>
+                        <option value="Драма">Драма</option>
+                        <option value="Приключения">Приключения</option>
+                    </select>
+                    <select class="select-filter" id="sortSelect">
+                        <option value="rating">По рейтингу</option>
+                        <option value="title">По алфавиту</option>
+                        <option value="episodes">По количеству серий</option>
+                    </select>
+                </div>
+            </div>
+            <div class="anime-grid" id="catalogGrid"></div>
+        </section>
+
+        <!-- ВЬЮ 3: ЗАКЛАДКИ -->
+        <section class="tab-view" id="viewBookmarks">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <span class="section-icon">📌</span>
+                    <h2>Мои Закладки</h2>
+                </div>
+                <button class="btn-secondary-sm" id="clearBookmarksBtn" style="display:none;">Очистить все</button>
+            </div>
+            <div class="anime-grid" id="bookmarksGrid"></div>
+        </section>
+
+        <!-- ВЬЮ 4: ИСТОРИЯ ПРОСМОТРОВ -->
+        <section class="tab-view" id="viewHistory">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <span class="section-icon">🕒</span>
+                    <h2>История просмотров</h2>
+                </div>
+                <button class="btn-secondary-sm" id="clearHistoryBtn">Очистить историю</button>
+            </div>
+            <div class="anime-grid" id="historyGrid"></div>
+        </section>
+
+        <!-- ВЬЮ 5: ВИДЕОПЛЕЕР И ИНФОРМАЦИЯ -->
+        <section class="tab-view" id="viewPlayer">
+            <div class="player-top-bar">
+                <button class="btn-back" id="btnBackFromPlayer">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+                    <span>Назад к списку</span>
+                </button>
+                <div class="player-quick-info">
+                    <span id="playerQuickTitle">Название аниме</span>
+                </div>
+            </div>
+
+            <!-- ИНТЕРАКТИВНЫЙ МУЛЬТИПЛЕЕР (KINOBOX) -->
+            <div class="iframe-player-wrapper" id="playerWrapper" style="min-height: 450px; background: #000; border-radius: 12px; overflow: hidden;">
+                <!-- Важно: убран старый пустой дивик, чтобы скрипт/iframe не конфликтовали при инициализации -->
+            </div>
+
+            <!-- ПОДРОБНАЯ ИНФОРМАЦИЯ И ЭПИЗОДЫ -->
+            <div class="player-details-grid" style="margin-top: 24px;">
+                <div class="player-info-box">
+                    <h1 id="playerTitle" class="player-title">Загрузка названия...</h1>
+                    <div class="player-meta-tags">
+                        <span class="badge badge-rating" id="playerRating">★ 0.0</span>
+                        <span id="playerGenre" class="genre-tag">Жанры</span>
+                        <span id="playerTotalEp" class="episodes-count-tag">12 Эп.</span>
+                    </div>
+                    <p id="playerDesc" class="player-description">Подробное описание релиза загружается...</p>
+                    <div class="player-actions">
+                        <button class="btn-secondary" id="btnPlayerBookmark">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                            <span>Добавить в закладки</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="episodes-panel">
+                    <div class="episodes-header">
+                        <h3 class="episodes-title">Выбор серии</h3>
+                        <span id="currentEpisodeBadge" class="current-ep-badge">Серия 1</span>
+                    </div>
+                    <div class="episodes-grid" id="episodesGrid"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПОИСКА -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-modal">
+            <div class="search-modal-header">
+                <div class="modal-input-wrapper">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" id="searchInput" placeholder="Введите название аниме или жанр..." class="modal-search-input" autocomplete="off">
+                </div>
+                <button class="btn-close" id="closeSearchBtn" aria-label="Закрыть">✕</button>
+            </div>
+            <div class="search-results-wrapper">
+                <div class="anime-grid" id="searchResultsGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОБИЛЬНОЕ НИЖНЕЕ МЕНЮ НАВИГАЦИИ -->
+    <div class="mobile-bottom-nav">
+        <button class="mobile-nav-btn active" onclick="app.switchView('home')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span>Главная</span>
+        </button>
+        <button class="mobile-nav-btn" onclick="app.switchView('catalog')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+            <span>Каталог</span>
+        </button>
+        <button class="mobile-nav-btn" onclick="app.switchView('bookmarks')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+            <span>Закладки</span>
+        </button>
+        <button class="mobile-nav-btn" onclick="app.switchView('history')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>История</span>
+        </button>
+    </div>
+
+    <!-- ФУТЕР -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-icon">◆</span>
+                    <span>NEOANIME</span>
+                </div>
+                <p class="footer-desc">Современная платформа для удобного и быстрого просмотра аниме онлайн.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <a href="#" onclick="app.switchView('home')">Главная</a>
+                    <a href="#" onclick="app.switchView('catalog')">Каталог</a>
+                    <a href="#" onclick="app.switchView('bookmarks')">Закладки</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Информация</h4>
+                    <a href="#">Правообладателям</a>
+                    <a href="#">Контакты</a>
+                    <a href="#">FAQ</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 NEOANIME. Все права защищены. Весь контент предоставлен для ознакомления.</p>
+        </div>
+    </footer>
+
+    <!-- СКРИПТЫ -->
+    <script src="js/database.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+
